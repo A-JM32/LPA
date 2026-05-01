@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
+<html lang="en"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>LPA — Lake Protection Action</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&amp;family=Outfit:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
   <script>
     if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
     window.scrollTo(0, 0);
@@ -715,6 +714,40 @@
       .logistics-grid { grid-template-columns: 1fr; }
     }
 
+    /* Persuasive pitch block */
+    .pitch {
+      max-width: 760px;
+      margin: 56px auto 24px;
+      text-align: left;
+    }
+    .pitch p {
+      font-size: 1.08rem;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.92);
+      font-weight: 300;
+      margin-bottom: 18px;
+    }
+    .pitch p strong {
+      color: var(--gold-light);
+      font-weight: 500;
+    }
+    .pitch .pull-quote {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: 1.4rem;
+      line-height: 1.5;
+      color: var(--white);
+      padding: 24px 0 24px 28px;
+      border-left: 3px solid var(--gold);
+      margin: 28px 0;
+    }
+    .pitch-divider {
+      max-width: 760px;
+      margin: 36px auto 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
+    }
+
     /* Resources */
     .resource-grid {
       display: grid; grid-template-columns: repeat(2, 1fr);
@@ -820,16 +853,16 @@
 <body>
 
 <!-- Fixed depth background and bubbles -->
-<div id="depth-bg"></div>
-<canvas id="bubbles"></canvas>
+<div id="depth-bg" style="background: rgb(95, 195, 195);"></div>
+<canvas id="bubbles" width="1470" height="833"></canvas>
 
 <!-- ═══════ NAVBAR ═══════ -->
-<nav id="navbar">
+<nav id="navbar" class="">
   <a onclick="scrollToTopSmooth()" class="nav-logo" style="cursor:pointer">
     <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M4 11c4-4 8-2 12 1s8 5 12 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M4 17c4-4 8-2 12 1s8 5 12 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.6"/>
-      <path d="M4 23c4-4 8-2 12 1s8 5 12 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.3"/>
+      <path d="M4 11c4-4 8-2 12 1s8 5 12 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"></path>
+      <path d="M4 17c4-4 8-2 12 1s8 5 12 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.6"></path>
+      <path d="M4 23c4-4 8-2 12 1s8 5 12 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.3"></path>
     </svg>
     LPA
   </a>
@@ -845,8 +878,8 @@
 
 <!-- ═══════ DEPTH METER ═══════ -->
 <div class="depth-meter">
-  <div class="depth-value" id="depth-num">0m</div>
-  <div class="track"><div class="fill" id="depth-fill"></div></div>
+  <div class="depth-value" id="depth-num">1m</div>
+  <div class="track"><div class="fill" id="depth-fill" style="height: 0.14885%;"></div></div>
   <div class="label">Depth</div>
 </div>
 
@@ -859,65 +892,63 @@
 
   <div class="palm-tree palm-left">
     <svg viewBox="0 0 220 360" xmlns="http://www.w3.org/2000/svg">
-      <path d="M 95 360 Q 92 280 100 220 Q 108 160 102 100 Q 100 60 105 30"
-            stroke="#3d2515" stroke-width="11" fill="none" stroke-linecap="round"/>
-      <path d="M 96 320 Q 98 320 102 320" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 97 280 Q 99 280 103 280" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 99 240 Q 101 240 105 240" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 100 200 Q 102 200 106 200" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 102 160 Q 104 160 108 160" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 102 120 Q 104 120 108 120" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 103 80 Q 105 80 109 80" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 95 360 Q 92 280 100 220 Q 108 160 102 100 Q 100 60 105 30" stroke="#3d2515" stroke-width="11" fill="none" stroke-linecap="round"></path>
+      <path d="M 96 320 Q 98 320 102 320" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 97 280 Q 99 280 103 280" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 99 240 Q 101 240 105 240" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 100 200 Q 102 200 106 200" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 102 160 Q 104 160 108 160" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 102 120 Q 104 120 108 120" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 103 80 Q 105 80 109 80" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
       <g fill="#1f5530">
-        <path d="M 105 30 Q 130 5 165 0 Q 145 18 105 30 Z"/>
-        <path d="M 105 30 Q 155 25 200 35 Q 165 38 105 38 Z"/>
-        <path d="M 105 35 Q 165 55 215 75 Q 170 60 105 42 Z"/>
-        <path d="M 105 38 Q 150 70 180 110 Q 145 80 105 45 Z"/>
-        <path d="M 105 38 Q 130 75 140 130 Q 115 90 105 48 Z"/>
-        <path d="M 102 38 Q 75 70 50 110 Q 80 75 102 45 Z"/>
-        <path d="M 100 35 Q 50 55 5 75 Q 50 58 100 42 Z"/>
-        <path d="M 100 32 Q 55 25 15 35 Q 55 32 100 38 Z"/>
-        <path d="M 102 30 Q 80 5 45 0 Q 75 18 102 30 Z"/>
+        <path d="M 105 30 Q 130 5 165 0 Q 145 18 105 30 Z"></path>
+        <path d="M 105 30 Q 155 25 200 35 Q 165 38 105 38 Z"></path>
+        <path d="M 105 35 Q 165 55 215 75 Q 170 60 105 42 Z"></path>
+        <path d="M 105 38 Q 150 70 180 110 Q 145 80 105 45 Z"></path>
+        <path d="M 105 38 Q 130 75 140 130 Q 115 90 105 48 Z"></path>
+        <path d="M 102 38 Q 75 70 50 110 Q 80 75 102 45 Z"></path>
+        <path d="M 100 35 Q 50 55 5 75 Q 50 58 100 42 Z"></path>
+        <path d="M 100 32 Q 55 25 15 35 Q 55 32 100 38 Z"></path>
+        <path d="M 102 30 Q 80 5 45 0 Q 75 18 102 30 Z"></path>
       </g>
       <g fill="#2d7a44" opacity="0.7">
-        <path d="M 105 30 Q 140 12 170 5 Q 145 20 110 32 Z"/>
-        <path d="M 105 38 Q 145 60 185 90 Q 150 65 108 42 Z"/>
+        <path d="M 105 30 Q 140 12 170 5 Q 145 20 110 32 Z"></path>
+        <path d="M 105 38 Q 145 60 185 90 Q 150 65 108 42 Z"></path>
       </g>
-      <circle cx="100" cy="42" r="5" fill="#3d2515"/>
-      <circle cx="111" cy="44" r="5" fill="#3d2515"/>
-      <circle cx="106" cy="50" r="5" fill="#3d2515"/>
+      <circle cx="100" cy="42" r="5" fill="#3d2515"></circle>
+      <circle cx="111" cy="44" r="5" fill="#3d2515"></circle>
+      <circle cx="106" cy="50" r="5" fill="#3d2515"></circle>
     </svg>
   </div>
 
   <div class="palm-tree palm-right">
     <svg viewBox="0 0 220 360" xmlns="http://www.w3.org/2000/svg">
-      <path d="M 95 360 Q 92 280 100 220 Q 108 160 102 100 Q 100 60 105 30"
-            stroke="#3d2515" stroke-width="11" fill="none" stroke-linecap="round"/>
-      <path d="M 96 320 Q 98 320 102 320" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 97 280 Q 99 280 103 280" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 99 240 Q 101 240 105 240" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 100 200 Q 102 200 106 200" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 102 160 Q 104 160 108 160" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 102 120 Q 104 120 108 120" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
-      <path d="M 103 80 Q 105 80 109 80" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M 95 360 Q 92 280 100 220 Q 108 160 102 100 Q 100 60 105 30" stroke="#3d2515" stroke-width="11" fill="none" stroke-linecap="round"></path>
+      <path d="M 96 320 Q 98 320 102 320" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 97 280 Q 99 280 103 280" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 99 240 Q 101 240 105 240" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 100 200 Q 102 200 106 200" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 102 160 Q 104 160 108 160" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 102 120 Q 104 120 108 120" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
+      <path d="M 103 80 Q 105 80 109 80" stroke="#2a1810" stroke-width="2" fill="none" stroke-linecap="round"></path>
       <g fill="#1f5530">
-        <path d="M 105 30 Q 130 5 165 0 Q 145 18 105 30 Z"/>
-        <path d="M 105 30 Q 155 25 200 35 Q 165 38 105 38 Z"/>
-        <path d="M 105 35 Q 165 55 215 75 Q 170 60 105 42 Z"/>
-        <path d="M 105 38 Q 150 70 180 110 Q 145 80 105 45 Z"/>
-        <path d="M 105 38 Q 130 75 140 130 Q 115 90 105 48 Z"/>
-        <path d="M 102 38 Q 75 70 50 110 Q 80 75 102 45 Z"/>
-        <path d="M 100 35 Q 50 55 5 75 Q 50 58 100 42 Z"/>
-        <path d="M 100 32 Q 55 25 15 35 Q 55 32 100 38 Z"/>
-        <path d="M 102 30 Q 80 5 45 0 Q 75 18 102 30 Z"/>
+        <path d="M 105 30 Q 130 5 165 0 Q 145 18 105 30 Z"></path>
+        <path d="M 105 30 Q 155 25 200 35 Q 165 38 105 38 Z"></path>
+        <path d="M 105 35 Q 165 55 215 75 Q 170 60 105 42 Z"></path>
+        <path d="M 105 38 Q 150 70 180 110 Q 145 80 105 45 Z"></path>
+        <path d="M 105 38 Q 130 75 140 130 Q 115 90 105 48 Z"></path>
+        <path d="M 102 38 Q 75 70 50 110 Q 80 75 102 45 Z"></path>
+        <path d="M 100 35 Q 50 55 5 75 Q 50 58 100 42 Z"></path>
+        <path d="M 100 32 Q 55 25 15 35 Q 55 32 100 38 Z"></path>
+        <path d="M 102 30 Q 80 5 45 0 Q 75 18 102 30 Z"></path>
       </g>
       <g fill="#2d7a44" opacity="0.7">
-        <path d="M 105 30 Q 140 12 170 5 Q 145 20 110 32 Z"/>
-        <path d="M 105 38 Q 145 60 185 90 Q 150 65 108 42 Z"/>
+        <path d="M 105 30 Q 140 12 170 5 Q 145 20 110 32 Z"></path>
+        <path d="M 105 38 Q 145 60 185 90 Q 150 65 108 42 Z"></path>
       </g>
-      <circle cx="100" cy="42" r="5" fill="#3d2515"/>
-      <circle cx="111" cy="44" r="5" fill="#3d2515"/>
-      <circle cx="106" cy="50" r="5" fill="#3d2515"/>
+      <circle cx="100" cy="42" r="5" fill="#3d2515"></circle>
+      <circle cx="111" cy="44" r="5" fill="#3d2515"></circle>
+      <circle cx="106" cy="50" r="5" fill="#3d2515"></circle>
     </svg>
   </div>
 
@@ -942,73 +973,68 @@
   <div class="sand-bottom">
     <svg viewBox="0 0 1440 110" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
       <!-- Sand fill with curvy bottom edge -->
-      <path d="M 0 0 L 1440 0 L 1440 30 C 1280 65, 1120 15, 960 40 C 800 65, 640 20, 480 45 C 320 70, 160 25, 0 50 Z"
-            fill="#8a5e3a"/>
+      <path d="M 0 0 L 1440 0 L 1440 30 C 1280 65, 1120 15, 960 40 C 800 65, 640 20, 480 45 C 320 70, 160 25, 0 50 Z" fill="#8a5e3a"></path>
       <!-- Lighter sand highlight just above the curve -->
-      <path d="M 0 0 L 1440 0 L 1440 18 C 1280 50, 1120 8, 960 28 C 800 50, 640 12, 480 32 C 320 55, 160 15, 0 38 Z"
-            fill="#a87a4e"/>
+      <path d="M 0 0 L 1440 0 L 1440 18 C 1280 50, 1120 8, 960 28 C 800 50, 640 12, 480 32 C 320 55, 160 15, 0 38 Z" fill="#a87a4e"></path>
       <!-- Lighter wave following the sand curve, offset 12-15px below -->
       <g class="wave-follow-1">
-        <path d="M 0 65 C 160 40, 320 85, 480 60 C 640 35, 800 80, 960 55 C 1120 30, 1280 80, 1440 45 L 1440 75 C 1280 110, 1120 60, 960 85 C 800 110, 640 65, 480 90 C 320 115, 160 70, 0 95 Z"
-              fill="rgba(180, 230, 225, 0.6)"/>
+        <path d="M 0 65 C 160 40, 320 85, 480 60 C 640 35, 800 80, 960 55 C 1120 30, 1280 80, 1440 45 L 1440 75 C 1280 110, 1120 60, 960 85 C 800 110, 640 65, 480 90 C 320 115, 160 70, 0 95 Z" fill="rgba(180, 230, 225, 0.6)"></path>
       </g>
       <!-- Front wave following the sand curve, offset closer with foam edge -->
       <g class="wave-follow-2">
-        <path d="M 0 56 C 160 31, 320 76, 480 51 C 640 26, 800 71, 960 46 C 1120 21, 1280 71, 1440 36 L 1440 66 C 1280 101, 1120 51, 960 76 C 800 101, 640 56, 480 81 C 320 106, 160 61, 0 86 Z"
-              fill="rgba(110, 195, 195, 0.8)"/>
+        <path d="M 0 56 C 160 31, 320 76, 480 51 C 640 26, 800 71, 960 46 C 1120 21, 1280 71, 1440 36 L 1440 66 C 1280 101, 1120 51, 960 76 C 800 101, 640 56, 480 81 C 320 106, 160 61, 0 86 Z" fill="rgba(110, 195, 195, 0.8)"></path>
         <!-- Foam line on top of front wave -->
-        <path d="M 0 56 C 160 31, 320 76, 480 51 C 640 26, 800 71, 960 46 C 1120 21, 1280 71, 1440 36"
-              fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"/>
+        <path d="M 0 56 C 160 31, 320 76, 480 51 C 640 26, 800 71, 960 46 C 1120 21, 1280 71, 1440 36" fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.5"></path>
       </g>
     </svg>
   </div>
 
   <div class="light-rays"></div>
   <svg class="turtle turtle-1" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="78" cy="28" rx="16" ry="7" fill="#2a4d3a" transform="rotate(-25 78 28)"/>
-    <ellipse cx="78" cy="52" rx="16" ry="7" fill="#2a4d3a" transform="rotate(25 78 52)"/>
-    <ellipse cx="22" cy="32" rx="11" ry="5" fill="#2a4d3a" transform="rotate(20 22 32)"/>
-    <ellipse cx="22" cy="48" rx="11" ry="5" fill="#2a4d3a" transform="rotate(-20 22 48)"/>
-    <ellipse cx="55" cy="40" rx="32" ry="22" fill="#3d6b4f"/>
-    <path d="M 55 22 L 65 32 L 65 48 L 55 58 L 45 48 L 45 32 Z" fill="#2a4d3a" opacity="0.5"/>
-    <path d="M 35 40 L 45 32 L 45 48 Z" fill="#2a4d3a" opacity="0.4"/>
-    <path d="M 75 40 L 65 32 L 65 48 Z" fill="#2a4d3a" opacity="0.4"/>
-    <path d="M 55 22 L 45 32 L 35 28 Q 45 22 55 22 Z" fill="#2a4d3a" opacity="0.3"/>
-    <path d="M 55 22 L 65 32 L 75 28 Q 65 22 55 22 Z" fill="#2a4d3a" opacity="0.3"/>
-    <path d="M 55 58 L 45 48 L 35 52 Q 45 58 55 58 Z" fill="#2a4d3a" opacity="0.3"/>
-    <path d="M 55 58 L 65 48 L 75 52 Q 65 58 55 58 Z" fill="#2a4d3a" opacity="0.3"/>
-    <ellipse cx="50" cy="32" rx="12" ry="6" fill="#5a8f6c" opacity="0.4"/>
-    <ellipse cx="92" cy="40" rx="11" ry="9" fill="#2a4d3a"/>
-    <circle cx="96" cy="37" r="1.6" fill="#fff"/>
-    <circle cx="96" cy="37" r="0.8" fill="#000"/>
+    <ellipse cx="78" cy="28" rx="16" ry="7" fill="#2a4d3a" transform="rotate(-25 78 28)"></ellipse>
+    <ellipse cx="78" cy="52" rx="16" ry="7" fill="#2a4d3a" transform="rotate(25 78 52)"></ellipse>
+    <ellipse cx="22" cy="32" rx="11" ry="5" fill="#2a4d3a" transform="rotate(20 22 32)"></ellipse>
+    <ellipse cx="22" cy="48" rx="11" ry="5" fill="#2a4d3a" transform="rotate(-20 22 48)"></ellipse>
+    <ellipse cx="55" cy="40" rx="32" ry="22" fill="#3d6b4f"></ellipse>
+    <path d="M 55 22 L 65 32 L 65 48 L 55 58 L 45 48 L 45 32 Z" fill="#2a4d3a" opacity="0.5"></path>
+    <path d="M 35 40 L 45 32 L 45 48 Z" fill="#2a4d3a" opacity="0.4"></path>
+    <path d="M 75 40 L 65 32 L 65 48 Z" fill="#2a4d3a" opacity="0.4"></path>
+    <path d="M 55 22 L 45 32 L 35 28 Q 45 22 55 22 Z" fill="#2a4d3a" opacity="0.3"></path>
+    <path d="M 55 22 L 65 32 L 75 28 Q 65 22 55 22 Z" fill="#2a4d3a" opacity="0.3"></path>
+    <path d="M 55 58 L 45 48 L 35 52 Q 45 58 55 58 Z" fill="#2a4d3a" opacity="0.3"></path>
+    <path d="M 55 58 L 65 48 L 75 52 Q 65 58 55 58 Z" fill="#2a4d3a" opacity="0.3"></path>
+    <ellipse cx="50" cy="32" rx="12" ry="6" fill="#5a8f6c" opacity="0.4"></ellipse>
+    <ellipse cx="92" cy="40" rx="11" ry="9" fill="#2a4d3a"></ellipse>
+    <circle cx="96" cy="37" r="1.6" fill="#fff"></circle>
+    <circle cx="96" cy="37" r="0.8" fill="#000"></circle>
   </svg>
   <svg class="turtle turtle-2" viewBox="0 0 120 80" xmlns="http://www.w3.org/2000/svg">
-    <ellipse cx="78" cy="28" rx="16" ry="7" fill="#2a4d3a" transform="rotate(-25 78 28)"/>
-    <ellipse cx="78" cy="52" rx="16" ry="7" fill="#2a4d3a" transform="rotate(25 78 52)"/>
-    <ellipse cx="22" cy="32" rx="11" ry="5" fill="#2a4d3a" transform="rotate(20 22 32)"/>
-    <ellipse cx="22" cy="48" rx="11" ry="5" fill="#2a4d3a" transform="rotate(-20 22 48)"/>
-    <ellipse cx="55" cy="40" rx="32" ry="22" fill="#3d6b4f"/>
-    <path d="M 55 22 L 65 32 L 65 48 L 55 58 L 45 48 L 45 32 Z" fill="#2a4d3a" opacity="0.5"/>
-    <path d="M 35 40 L 45 32 L 45 48 Z" fill="#2a4d3a" opacity="0.4"/>
-    <path d="M 75 40 L 65 32 L 65 48 Z" fill="#2a4d3a" opacity="0.4"/>
-    <path d="M 55 22 L 45 32 L 35 28 Q 45 22 55 22 Z" fill="#2a4d3a" opacity="0.3"/>
-    <path d="M 55 22 L 65 32 L 75 28 Q 65 22 55 22 Z" fill="#2a4d3a" opacity="0.3"/>
-    <path d="M 55 58 L 45 48 L 35 52 Q 45 58 55 58 Z" fill="#2a4d3a" opacity="0.3"/>
-    <path d="M 55 58 L 65 48 L 75 52 Q 65 58 55 58 Z" fill="#2a4d3a" opacity="0.3"/>
-    <ellipse cx="50" cy="32" rx="12" ry="6" fill="#5a8f6c" opacity="0.4"/>
-    <ellipse cx="92" cy="40" rx="11" ry="9" fill="#2a4d3a"/>
-    <circle cx="96" cy="37" r="1.6" fill="#fff"/>
-    <circle cx="96" cy="37" r="0.8" fill="#000"/>
+    <ellipse cx="78" cy="28" rx="16" ry="7" fill="#2a4d3a" transform="rotate(-25 78 28)"></ellipse>
+    <ellipse cx="78" cy="52" rx="16" ry="7" fill="#2a4d3a" transform="rotate(25 78 52)"></ellipse>
+    <ellipse cx="22" cy="32" rx="11" ry="5" fill="#2a4d3a" transform="rotate(20 22 32)"></ellipse>
+    <ellipse cx="22" cy="48" rx="11" ry="5" fill="#2a4d3a" transform="rotate(-20 22 48)"></ellipse>
+    <ellipse cx="55" cy="40" rx="32" ry="22" fill="#3d6b4f"></ellipse>
+    <path d="M 55 22 L 65 32 L 65 48 L 55 58 L 45 48 L 45 32 Z" fill="#2a4d3a" opacity="0.5"></path>
+    <path d="M 35 40 L 45 32 L 45 48 Z" fill="#2a4d3a" opacity="0.4"></path>
+    <path d="M 75 40 L 65 32 L 65 48 Z" fill="#2a4d3a" opacity="0.4"></path>
+    <path d="M 55 22 L 45 32 L 35 28 Q 45 22 55 22 Z" fill="#2a4d3a" opacity="0.3"></path>
+    <path d="M 55 22 L 65 32 L 75 28 Q 65 22 55 22 Z" fill="#2a4d3a" opacity="0.3"></path>
+    <path d="M 55 58 L 45 48 L 35 52 Q 45 58 55 58 Z" fill="#2a4d3a" opacity="0.3"></path>
+    <path d="M 55 58 L 65 48 L 75 52 Q 65 58 55 58 Z" fill="#2a4d3a" opacity="0.3"></path>
+    <ellipse cx="50" cy="32" rx="12" ry="6" fill="#5a8f6c" opacity="0.4"></ellipse>
+    <ellipse cx="92" cy="40" rx="11" ry="9" fill="#2a4d3a"></ellipse>
+    <circle cx="96" cy="37" r="1.6" fill="#fff"></circle>
+    <circle cx="96" cy="37" r="0.8" fill="#000"></circle>
   </svg>
 </div>
 
 <!-- ═══════ ABOUT — SHALLOW ═══════ -->
 <section class="content-section" id="about">
-  <div class="container reveal">
+  <div class="container reveal visible">
     <span class="depth-tag">~ 20 meters</span>
     <div class="section-label">About LPA</div>
     <h2>The <span class="accent">Program</span></h2>
-    <p class="lead">LPA is a 2-week summer program for grades 6–8. We meet 3 hours a day, work along Lake Sammamish, and learn how climate change is affecting our local environment. You don't need any experience to join.</p>
+    <p class="lead">LPA is a 2 week summer program for grades 6–8. We meet 3 hours a day, work along Lake Sammamish, and learn how climate change is affecting our environment. You don't need any experience to join.</p>
     <div class="stats-row">
       <div class="stat"><div class="stat-num">6–8</div><div class="stat-label">Grades Eligible</div></div>
       <div class="stat"><div class="stat-num">20</div><div class="stat-label">Students per Session</div></div>
@@ -1020,7 +1046,7 @@
 
 <!-- ═══════ WHAT WE DO — DEEPER ═══════ -->
 <section class="content-section" id="whatwedo">
-  <div class="container reveal">
+  <div class="container reveal visible">
     <span class="depth-tag">~ 80 meters</span>
     <div class="section-label">What We Do</div>
     <h2>Activities &amp; <span class="accent">Skills</span></h2>
@@ -1036,7 +1062,7 @@
 
 <!-- ═══════ SKILLS ═══════ -->
 <section class="content-section" id="skills">
-  <div class="container reveal">
+  <div class="container reveal visible">
     <span class="depth-tag">~ 120 meters</span>
     <div class="section-label">Skills</div>
     <h2>What You'll <span class="accent">Walk Away With</span></h2>
@@ -1070,16 +1096,16 @@
 
 <!-- ═══════ BUDGET & LOGISTICS ═══════ -->
 <section class="content-section" id="budget">
-  <div class="container reveal">
+  <div class="container reveal visible">
     <span class="depth-tag">~ 160 meters</span>
     <div class="section-label">Budget</div>
     <h2>Where the <span class="accent">Money Goes</span></h2>
-    <p class="lead">All $1,000 goes straight to paying students. Supplies are covered by school donations and parents.</p>
+    <p class="lead">All $1,000 goes to paying students. Supplies are covered by school donations and parents.</p>
 
     <div class="budget-grid">
       <div class="budget-card">
         <h3>Student Pay</h3>
-        <div class="budget-line"><span class="label">20 students × $25/week × 2 weeks</span><span class="amount">$1,000</span></div>
+        <div class="budget-line"><span class="label">20 students, $25 a week, for 2 weeks<br></span><span class="amount">$1,000</span></div>
         <div class="budget-total"><span class="label">Subtotal</span><span class="amount">$1,000</span></div>
       </div>
 
@@ -1110,7 +1136,7 @@
       <div class="logistics-card">
         <span class="ico">📅</span>
         <h4>When</h4>
-        <p>Two weeks. Monday–Friday, 9am to 12pm. That's 30 hours total per student.</p>
+        <p>Two weeks. Monday-Friday, 9am to 12pm. &nbsp;30 hours total per student.</p>
       </div>
       <div class="logistics-card">
         <span class="ico">👥</span>
@@ -1123,19 +1149,19 @@
 
 <!-- ═══════ HISTORY — DEEPER STILL ═══════ -->
 <section class="content-section" id="history">
-  <div class="container reveal">
+  <div class="container reveal visible">
     <span class="depth-tag">~ 200 meters</span>
     <div class="section-label">New Deal Connection</div>
     <h2>The New Deal <span class="accent">Connection</span></h2>
     <div class="history-grid">
       <div class="history-text">
-        <p>FDR's Civilian Conservation Corps (CCC) ran from 1933 to 1942. It hired around <strong>3 million young Americans</strong> during the Great Depression to plant trees, build parks, and fix up land that was eroding.</p>
-        <p>CCC workers got paid <strong>$30 a month</strong> — $25 of it had to be sent home to their families. They got food, a place to stay, and uniforms. They also learned skills like forestry and construction.</p>
-        <p>LPA borrows that idea: pay young people to do conservation work and learn something while they're at it. Just smaller, focused on Lake Sammamish, and updated for climate change instead of soil erosion.</p>
+        <p>Franklin D Roosevelt's Civilian Conservation Corps (CCC) ran from 1933 to 1942. It hired around <strong>3 million men</strong>&nbsp;during the Great Depression to plant trees, build parks, and fix up land that was eroding.</p>
+        <p>CCC workers got paid <strong>$30 a month</strong>&nbsp;, $25 of it had to be sent home to their families. They got food, a place to stay, and uniforms. They also learned skills like forestry and construction.</p>
+        <p>LPA is that same idea, pay young people to do work and learn something while they're at it. Just smaller, focused on Lake Sammamish, and updated for climate change instead of soil erosion.</p>
       </div>
       <div class="history-card">
         <h3>CCC → LPA</h3>
-        <p>The CCC worked on forests and farmland across the country. LPA does the same kind of thing but local — protecting Lake Sammamish and teaching kids about climate change.</p>
+        <p>The CCC worked on forests and farmland across the country. LPA does the same kind of thing but local, protecting Lake Sammamish and teaching kids about climate change.</p>
         <div class="comparison">
           <span>1933 · CCC</span><span>→</span><span>2026 · LPA</span>
         </div>
@@ -1152,11 +1178,21 @@
 
 <!-- ═══════ CONTACT — THE ABYSS ═══════ -->
 <section class="content-section" id="contact">
-  <div class="container reveal">
+  <div class="container reveal visible">
     <span class="depth-tag">~ 600 meters</span>
     <div class="section-label">Vote</div>
     <h2>Vote LPA in <span class="accent">Class Congress</span></h2>
-    <p class="lead">Why we think LPA is worth your vote:</p>
+    <p class="lead">Here's why LPA is worth funding.</p>
+
+    <div class="pitch">
+      <p>Lake Sammamish is getting worse every year. Warmer water, more trash, less wildlife. And most middle schoolers spend the summer doing nothing.</p>
+      <p>LPA fixes both. 20 kids get paid to clean up the lake we all grew up around. The whole budget of $1,000 pays the students. Supplies are donated. No waste.</p>
+      <p>It's the same idea as the CCC from the 1930s, just smaller and local. If you're going to fund anything, fund this!</p>
+    </div>
+
+    <div class="pitch-divider"></div>
+
+    <p class="lead" style="text-align:center; margin-top: 56px;">The four reasons broken down:</p>
 
     <div class="skills-grid" style="text-align:left; max-width: 900px; margin-left: auto; margin-right: auto;">
       <div class="skills-card">
@@ -1180,7 +1216,7 @@
         <ul class="skills-list">
           <li>Same idea as the CCC from 1933</li>
           <li>Pay young people to fix the environment</li>
-          <li>Updated for what's happening now: climate change</li>
+          <li>Solves a current problem: climate change</li>
         </ul>
       </div>
       <div class="skills-card">
@@ -1205,11 +1241,11 @@
 
 <!-- ═══════ RESOURCES — keep at the very bottom for credibility ═══════ -->
 <section class="content-section" id="resources">
-  <div class="container reveal">
+  <div class="container reveal visible">
     <span class="depth-tag">~ 700 meters</span>
     <div class="section-label">Sources</div>
     <h2><span class="accent">Resources</span></h2>
-    <p class="lead">Some places to read about the New Deal and the CCC if you want to know more:</p>
+    <p class="lead">Some places to read about the New Deal and the CCC if you want to know more</p>
     <div class="resource-grid">
       <a href="https://www.history.com/topics/great-depression/new-deal" target="_blank" rel="noopener" class="resource-item"><div class="r-icon">📖</div><div class="r-text">History.com<small>New Deal Overview</small></div><span class="r-arrow">→</span></a>
       <a href="https://www.ducksters.com/history/us_1900s/new_deal.php" target="_blank" rel="noopener" class="resource-item"><div class="r-icon">📚</div><div class="r-text">Ducksters<small>The New Deal for Kids</small></div><span class="r-arrow">→</span></a>
@@ -1386,5 +1422,4 @@ const observer = new IntersectionObserver((entries) => {
 reveals.forEach(el => observer.observe(el));
 </script>
 
-</body>
-</html>
+</body></html>
